@@ -1,0 +1,50 @@
+---
+
+<form
+	class="reveal grid gap-5 rounded-2xl border border-ink/10 bg-lagoon-white p-6 shadow-sm dark:border-white/10 dark:bg-forest-950 md:grid-cols-2 md:p-8"
+	action="mailto:info@puertoprincesa.ph"
+	method="post"
+	enctype="text/plain"
+>
+	<div class="grid gap-2">
+		<label class="text-sm font-bold" for="visitor-name">Your name</label>
+		<input
+			class="min-h-12 rounded-lg border border-ink/20 bg-transparent px-4 outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/20"
+			id="visitor-name"
+			name="Name"
+			autocomplete="name"
+			required
+		/>
+	</div>
+	<div class="grid gap-2">
+		<label class="text-sm font-bold" for="visitor-email">Email address</label>
+		<input
+			class="min-h-12 rounded-lg border border-ink/20 bg-transparent px-4 outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/20"
+			id="visitor-email"
+			name="Email"
+			type="email"
+			autocomplete="email"
+			required
+		/>
+	</div>
+	<div class="grid gap-2 md:col-span-2">
+		<label class="text-sm font-bold" for="visitor-message">Question or feedback</label>
+		<textarea
+			class="min-h-36 resize-y rounded-lg border border-ink/20 bg-transparent px-4 py-3 outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/20"
+			id="visitor-message"
+			name="Message"
+			required
+		></textarea>
+	</div>
+	<div class="flex flex-col items-start gap-3 md:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+		<p class="text-xs leading-5 text-ink/65 dark:text-sand-50/65">
+			Submitting opens your email app to send your message to the city information desk.
+		</p>
+		<button
+			class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-forest-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald dark:bg-green-light dark:text-forest-950"
+			type="submit"
+		>
+			Send an inquiry <span aria-hidden="true">→</span>
+		</button>
+	</div>
+</form>

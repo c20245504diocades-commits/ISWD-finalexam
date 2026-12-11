@@ -2,23 +2,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-	--color-ink: #14332f;
-	--color-sand-50: #f7f6f0;
-	--color-green-light: #dce9df;
-	--color-forest-700: #164c42;
-	--color-forest-950: #102f2c;
-	--color-coral: #e88750;
+	--color-lagoon-white: #f3faf8;
+	--color-deep-sea: #0b343d;
+	--color-emerald: #16836f;
+	--color-ink: #103840;
+	--color-sand-50: #f3faf8;
+	--color-green-light: #d9eee8;
+	--color-forest-700: #16836f;
+	--color-forest-950: #0b343d;
+	--color-coral: #ef806b;
 	--font-sans: "DM Sans", sans-serif;
 	--font-display: "Playfair Display", Georgia, serif;
 }
 
 .dark {
-	--color-ink: #eff8f3;
-	--color-sand-50: #152f2b;
-	--color-green-light: #285047;
-	--color-forest-700: #a7d6c5;
-	--color-forest-950: #071916;
-	--color-coral: #f6ad7a;
+	--color-lagoon-white: #e8f4f0;
+	--color-deep-sea: #071d23;
+	--color-emerald: #71cfb1;
+	--color-ink: #e8f4f0;
+	--color-sand-50: #e8f4f0;
+	--color-green-light: #8bd7bf;
+	--color-forest-700: #71cfb1;
+	--color-forest-950: #071d23;
+	--color-coral: #ff9a83;
 	color-scheme: dark;
 }
 
@@ -29,10 +35,17 @@
 
 	html {
 		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
 	}
 
 	body {
 		margin: 0;
+		min-width: 320px;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-coral);
+		outline-offset: 3px;
 	}
 
 	::selection {
@@ -43,18 +56,33 @@
 
 @layer components {
 	.home-hero {
+		isolation: isolate;
 		background-image:
-			linear-gradient(90deg, rgb(7 37 36 / 70%), rgb(7 37 36 / 15%) 75%),
-			linear-gradient(0deg, rgb(8 39 38 / 62%), transparent 70%),
-			url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88");
-		background-position: center;
+			linear-gradient(90deg, rgb(5 39 47 / 76%), rgb(5 39 47 / 15%) 75%),
+			linear-gradient(0deg, rgb(5 39 47 / 66%), transparent 70%),
+			url("/images/underground-river-hero.jpg");
+		background-position: center 54%;
 		background-size: cover;
+	}
+
+	.home-hero::after {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+		background: radial-gradient(ellipse at 75% 30%, rgb(22 131 111 / 16%), transparent 42%);
+		content: "";
+		pointer-events: none;
+	}
+
+	.site-header nav a[aria-current="page"] {
+		border-color: var(--color-coral);
+		color: var(--color-coral);
 	}
 
 	.page-hero {
 		position: relative;
 		isolation: isolate;
-		background-position: center;
+		background-position: center 46%;
 		background-size: cover;
 	}
 
@@ -62,8 +90,19 @@
 		position: absolute;
 		z-index: -1;
 		inset: 0;
-		background: linear-gradient(90deg, rgb(8 37 34 / 72%), rgb(8 37 34 / 18%));
+		background: linear-gradient(90deg, rgb(5 39 47 / 76%), rgb(5 39 47 / 18%));
 		content: "";
+	}
+
+	.page-hero::after {
+		position: absolute;
+		z-index: 0;
+		inset-inline: 0;
+		bottom: 0;
+		height: 3px;
+		background: linear-gradient(90deg, var(--color-emerald), var(--color-coral), transparent 78%);
+		content: "";
+		pointer-events: none;
 	}
 
 	.landmarks-hero {
@@ -76,6 +115,55 @@
 
 	.visit-hero {
 		background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=86");
+	}
+
+	.site-footer {
+		background: linear-gradient(135deg, var(--color-forest-950), #061c22);
+	}
+
+	.festival-card-container {
+		container-type: inline-size;
+	}
+
+	.section-kicker::before {
+		display: inline-block;
+		width: 1.5rem;
+		height: 2px;
+		margin-right: 0.65rem;
+		background: var(--color-coral);
+		vertical-align: middle;
+		content: "";
+	}
+}
+
+.festival-card-container:nth-child(even) > .festival-card {
+	background-color: var(--color-green-light);
+	color: var(--color-ink);
+}
+
+.dark .festival-card-container:nth-child(even) > .festival-card {
+	background-color: rgb(255 255 255 / 10%);
+	color: var(--color-sand-50);
+}
+
+.festival-card-container--poster {
+	display: grid;
+	align-items: center;
+}
+
+@container (min-width: 32rem) {
+	article.festival-card--poster {
+		flex-direction: row;
+	}
+
+	article.festival-card--poster .festival-poster-image {
+		width: 48%;
+		height: auto;
+		align-self: center;
+	}
+
+	article.festival-card--poster .festival-poster-content {
+		justify-content: center;
 	}
 }
 

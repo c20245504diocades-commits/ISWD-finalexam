@@ -6,10 +6,41 @@ interface Props {
 }
 
 const { festival } = Astro.props;
+const imageAlt = festival.imageAlt ?? `${festival.name} festival celebration`;
 ---
 
-<article id={festival.id} class="flex min-h-72 flex-col rounded-xl bg-forest-950 p-6 text-white even:bg-green-light even:text-ink dark:even:bg-white/10 dark:even:text-sand-50">
-	<p class="mb-6 text-xs font-bold uppercase tracking-[0.14em] text-coral">{festival.period}</p>
-	<h3 class="font-display text-3xl leading-tight">{festival.name}</h3>
-	<p class="mt-4 leading-7 opacity-80">{festival.description}</p>
-</article>
+<div
+	class:list={[
+		'festival-card-container',
+		festival.imageLayout === 'poster' && 'festival-card-container--poster',
+	]}
+>
+	<article
+		id={festival.id}
+		class:list={[
+			'festival-card reveal flex min-h-72 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-forest-950 text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10',
+			festival.imageLayout !== 'poster' && 'h-full',
+			festival.imageLayout === 'poster' && 'festival-card--poster',
+		]}
+	>
+		{festival.image && (
+			<img
+				class:list={[
+					'w-full object-contain',
+					festival.imageLayout === 'poster'
+						? 'festival-poster-image h-72 bg-deep-sea p-2'
+						: 'block h-auto',
+				]}
+				src={festival.image}
+				alt={imageAlt}
+				loading="lazy"
+				decoding="async"
+			/>
+		)}
+		<div class:list={['flex flex-1 flex-col p-6', festival.imageLayout === 'poster' && 'festival-poster-content']}>
+			<p class="mb-6 text-xs font-bold uppercase tracking-[0.14em] text-coral">{festival.period}</p>
+			<h3 class="font-display text-3xl leading-tight">{festival.name}</h3>
+			<p class="mt-4 leading-7 opacity-80">{festival.description}</p>
+		</div>
+	</article>
+</div>

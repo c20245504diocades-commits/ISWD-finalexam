@@ -1,0 +1,23 @@
+---
+type Variant = 'landmarks' | 'festivals' | 'visit';
+
+interface Props {
+	variant: Variant;
+	eyebrow: string;
+	title: string;
+	description: string;
+}
+
+const { variant, eyebrow, title, description } = Astro.props;
+---
+
+<header
+	class={`${variant}-hero page-hero flex min-h-[34rem] items-end bg-forest-950 px-6 pb-20 pt-40 text-white md:px-10 md:pb-24`}
+	data-page-header
+>
+	<div class="mx-auto w-full max-w-7xl" data-page-header-content>
+		<p class="section-kicker mb-5 text-xs font-bold uppercase tracking-[0.18em] text-coral">{eyebrow}</p>
+		<h1 class="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight md:text-7xl">{title}</h1>
+		<p class="mt-5 max-w-2xl leading-7 text-white/80">{description}</p>
+	</div>
+</header>

@@ -17,7 +17,7 @@ const { title, description } = Astro.props;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#14332f" />
+		<meta name="theme-color" content="#0b343d" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,10 +25,17 @@ const { title, description } = Astro.props;
 			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
 			rel="stylesheet"
 		/>
+		<script is:inline>
+			const savedTheme = localStorage.getItem('isla-verde-theme');
+			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			if (savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark)) {
+				document.documentElement.classList.add('dark');
+			}
+		</script>
 		<title>{title} — Isla Verde | Puerto Princesa</title>
 	</head>
-	<body class="min-h-screen bg-sand-50 font-sans text-ink dark:bg-forest-950 dark:text-sand-50">
-		<a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:text-ink" href="#main-content">Skip to content</a>
+	<body class="min-h-screen bg-lagoon-white font-sans text-ink dark:bg-deep-sea dark:text-sand-50">
+		<a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-lagoon-white focus:px-4 focus:py-3 focus:text-ink" href="#main-content">Skip to content</a>
 		<Header />
 		<slot />
 		<Footer />
@@ -36,28 +43,5 @@ const { title, description } = Astro.props;
 </html>
 
 <script>
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-	gsap.registerPlugin(ScrollTrigger);
-
-	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
-			gsap.fromTo(
-				element,
-				{ autoAlpha: 0, y: 18 },
-				{
-					autoAlpha: 1,
-					y: 0,
-					duration: 0.7,
-					ease: 'power2.out',
-					scrollTrigger: {
-						trigger: element,
-						start: 'top 88%',
-						once: true,
-					},
-				},
-			);
-		});
-	}
+	import '../scripts/animations.js';
 </script>
