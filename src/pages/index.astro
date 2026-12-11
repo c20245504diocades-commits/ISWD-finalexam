@@ -1,11 +1,96 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { festivals } from '../data/festivals';
+import { landmarks } from '../data/landmarks';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const featuredLandmarks = landmarks.slice(0, 3);
+const featuredFestivals = festivals.slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+	title="Puerto Princesa Cultural Guide"
+	description="Explore the landmarks, natural heritage, festivals, and visitor information of Puerto Princesa, Palawan."
+>
+	<main id="main-content">
+		<section class="home-hero relative flex min-h-[92svh] items-end overflow-hidden bg-forest-950 text-white">
+			<div class="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-10">
+				<p class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-coral" data-reveal>
+					Island stories · Palawan, Philippines
+				</p>
+				<h1 class="max-w-4xl font-display text-6xl leading-[0.92] tracking-tight sm:text-7xl md:text-9xl" data-reveal>
+					Puerto<br /><em class="text-coral">Princesa.</em>
+				</h1>
+				<p class="mt-5 font-display text-xl italic text-coral md:text-2xl" data-reveal>
+					Where the wild meets living heritage.
+				</p>
+				<p class="mt-5 max-w-xl leading-7 text-white/80" data-reveal>
+					A local guide to the river beneath the mountain, the stories held in the city, and the
+					celebrations that bring Palawan together.
+				</p>
+				<a
+					class="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-coral px-6 py-3 text-sm font-bold text-forest-950 transition hover:-translate-y-0.5 hover:bg-orange-300"
+					href="/landmarks"
+				>
+					Explore landmarks <span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</section>
+
+		<Section
+			eyebrow="Destination overview"
+			title="A city in balance."
+			description="Puerto Princesa brings together protected landscapes, local history, and community life. Discover the city with curiosity and care."
+		>
+			<div class="grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-2">
+				<p class="max-w-xl leading-7 text-ink/75 dark:text-sand-50/75">
+					The Puerto Princesa Underground River passes through a limestone cave within a protected
+					mountain-to-sea landscape. In the city center, memorials and places of worship keep local
+					history and living traditions close.
+				</p>
+				<p class="max-w-xl leading-7 text-ink/75 dark:text-sand-50/75">
+					This guide introduces six landmarks and four annual celebrations. Schedules, weather, and
+					protected-area access can change, so confirm current details before you travel.
+				</p>
+			</div>
+		</Section>
+
+		<Section
+			eyebrow="Featured highlights"
+			title="Landmarks & natural heritage."
+			description="Three places from the guide’s landmark collection."
+		>
+			<div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+				{featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+			<a class="mt-7 inline-flex items-center gap-2 font-bold text-forest-700 underline decoration-coral underline-offset-4 dark:text-green-light" href="/landmarks">
+				Explore all landmarks <span aria-hidden="true">→</span>
+			</a>
+		</Section>
+
+		<Section
+			eyebrow="Festivals & cultural calendar"
+			title="Gather, celebrate, remember."
+			description="A preview of annual events drawn from the festival calendar. Check official announcements for exact dates."
+		>
+			<div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+				{featuredFestivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+			<a class="mt-7 inline-flex items-center gap-2 font-bold text-forest-700 underline decoration-coral underline-offset-4 dark:text-green-light" href="/festivals">
+				Explore all festivals <span aria-hidden="true">→</span>
+			</a>
+		</Section>
+
+		<section class="mx-auto mb-20 flex max-w-7xl flex-col gap-6 bg-green-light px-6 py-10 dark:bg-white/10 md:flex-row md:items-center md:justify-between md:px-10">
+			<div>
+				<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-coral">Plan thoughtfully</p>
+				<h2 class="max-w-2xl font-display text-3xl leading-tight md:text-5xl">Find the visitor information you need.</h2>
+			</div>
+			<a class="inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-full bg-forest-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-forest-700 md:self-auto" href="/visit">
+				Open visitor guide <span aria-hidden="true">→</span>
+			</a>
+		</section>
+	</main>
+</BaseLayout>

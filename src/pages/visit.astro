@@ -1,0 +1,66 @@
+---
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Visitor guide"
+	description="Practical visitor information for getting to Puerto Princesa and planning a respectful visit."
+>
+	<main id="main-content">
+		<header class="visit-hero page-hero flex min-h-[32rem] items-end bg-forest-950 px-6 pb-16 pt-40 text-white md:px-10">
+			<div class="mx-auto w-full max-w-7xl" data-reveal>
+				<p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-coral">Go gently · Go prepared</p>
+				<h1 class="max-w-4xl font-display text-5xl leading-tight md:text-7xl">Visitor guide & tourism desk</h1>
+				<p class="mt-5 max-w-2xl leading-7 text-white/80">
+					Use these essentials as a starting point, then confirm current schedules and local conditions
+					before you go.
+				</p>
+			</div>
+		</header>
+		<Section
+			eyebrow="Practical visitor information"
+			title="Plan with local knowledge."
+			description="Travel schedules, weather, and office availability can change. Confirm the latest details before your trip."
+		>
+			<div class="grid gap-5 md:grid-cols-2">
+				<article class="rounded-xl border border-ink/10 bg-white p-6 dark:border-white/10 dark:bg-forest-950" data-reveal>
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-coral">Getting here</p>
+					<h3 class="font-display text-2xl">Arrive in Puerto Princesa</h3>
+					<p class="mt-3 leading-7 text-ink/70 dark:text-sand-50/70">
+						Fly into Puerto Princesa International Airport. Flight routes and schedules vary; check with
+						your airline. For overland travel within Palawan, confirm bus schedules and road conditions.
+					</p>
+				</article>
+				<article class="rounded-xl border border-ink/10 bg-white p-6 dark:border-white/10 dark:bg-forest-950" data-reveal>
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-coral">Seasonal guidance</p>
+					<h3 class="font-display text-2xl">Choose your season</h3>
+					<p class="mt-3 leading-7 text-ink/70 dark:text-sand-50/70">
+						December to May is generally drier; June to November is typically wetter. Check the weather
+						forecast close to travel, especially for boat trips and outdoor plans.
+					</p>
+				</article>
+				<article class="rounded-xl border border-ink/10 bg-green-light p-6 dark:border-white/10 dark:bg-white/10" data-reveal>
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-coral">Tourism desk</p>
+					<h3 class="font-display text-2xl">City Government contact</h3>
+					<dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+						<div><dt class="font-bold">Office hours</dt><dd>Monday–Friday, 8 a.m.–5 p.m.</dd></div>
+						<div><dt class="font-bold">Address</dt><dd>New City Hall Building, Puerto Princesa</dd></div>
+						<div><dt class="font-bold">Telephone</dt><dd><a href="tel:+63487178000">+63 48 717 8000</a></dd></div>
+						<div><dt class="font-bold">Email</dt><dd><a href="mailto:info@puertoprincesa.ph">info@puertoprincesa.ph</a></dd></div>
+					</dl>
+					<p class="mt-4 text-xs leading-5 text-ink/65 dark:text-sand-50/65">Published general government-office hours; confirm holiday schedules and ask the main line for City Tourism.</p>
+				</article>
+				<article class="rounded-xl border border-ink/10 bg-white p-6 dark:border-white/10 dark:bg-forest-950" data-reveal>
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-coral">Protected area access</p>
+					<h3 class="font-display text-2xl">Underground River</h3>
+					<p class="mt-3 leading-7 text-ink/70 dark:text-sand-50/70">
+						Arrange permits in advance and confirm current boat schedules, visitor limits, weather
+						closures, and park rules with the official Underground River site.
+					</p>
+					<a class="mt-4 inline-block font-bold text-forest-700 underline decoration-coral underline-offset-4 dark:text-green-light" href="https://undergroundriver.puertoprincesa.ph" target="_blank" rel="noreferrer">Official river information ↗</a>
+				</article>
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

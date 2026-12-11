@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-ink: #14332f;
+	--color-sand-50: #f7f6f0;
+	--color-green-light: #dce9df;
+	--color-forest-700: #164c42;
+	--color-forest-950: #102f2c;
+	--color-coral: #e88750;
+	--font-sans: "DM Sans", sans-serif;
+	--font-display: "Playfair Display", Georgia, serif;
+}
+
+.dark {
+	--color-ink: #eff8f3;
+	--color-sand-50: #152f2b;
+	--color-green-light: #285047;
+	--color-forest-700: #a7d6c5;
+	--color-forest-950: #071916;
+	--color-coral: #f6ad7a;
+	color-scheme: dark;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	::selection {
+		background: var(--color-coral);
+		color: var(--color-forest-950);
+	}
+}
+
+@layer components {
+	.home-hero {
+		background-image:
+			linear-gradient(90deg, rgb(7 37 36 / 70%), rgb(7 37 36 / 15%) 75%),
+			linear-gradient(0deg, rgb(8 39 38 / 62%), transparent 70%),
+			url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88");
+		background-position: center;
+		background-size: cover;
+	}
+
+	.page-hero {
+		position: relative;
+		isolation: isolate;
+		background-position: center;
+		background-size: cover;
+	}
+
+	.page-hero::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: linear-gradient(90deg, rgb(8 37 34 / 72%), rgb(8 37 34 / 18%));
+		content: "";
+	}
+
+	.landmarks-hero {
+		background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=86");
+	}
+
+	.festivals-hero {
+		background-image: url("https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2000&q=86");
+	}
+
+	.visit-hero {
+		background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=86");
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	* {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,15 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+	festival: Festival;
+}
+
+const { festival } = Astro.props;
+---
+
+<article id={festival.id} class="flex min-h-72 flex-col rounded-xl bg-forest-950 p-6 text-white even:bg-green-light even:text-ink dark:even:bg-white/10 dark:even:text-sand-50">
+	<p class="mb-6 text-xs font-bold uppercase tracking-[0.14em] text-coral">{festival.period}</p>
+	<h3 class="font-display text-3xl leading-tight">{festival.name}</h3>
+	<p class="mt-4 leading-7 opacity-80">{festival.description}</p>
+</article>

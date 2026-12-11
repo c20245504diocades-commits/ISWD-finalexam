@@ -1,0 +1,33 @@
+---
+import LandmarkCard from '../components/LandmarkCard.astro';
+import Section from '../components/Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { landmarks } from '../data/landmarks';
+---
+
+<BaseLayout
+	title="Heritage & landmarks"
+	description="Explore heritage landmarks and natural attractions in Puerto Princesa, Palawan."
+>
+	<main id="main-content">
+		<header class="landmarks-hero page-hero flex min-h-[32rem] items-end bg-forest-950 px-6 pb-16 pt-40 text-white md:px-10">
+			<div class="mx-auto w-full max-w-7xl" data-reveal>
+				<p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-coral">Land, memory, community</p>
+				<h1 class="max-w-4xl font-display text-5xl leading-tight md:text-7xl">Heritage & natural landmarks</h1>
+				<p class="mt-5 max-w-2xl leading-7 text-white/80">
+					From a protected underground river to city landmarks and community-led ecotourism, discover
+					places that shape Puerto Princesa.
+				</p>
+			</div>
+		</header>
+		<Section
+			eyebrow="Six ways to explore"
+			title="Nature, memory & local life."
+			description="Image backgrounds are illustrative. Confirm current access and visitor guidance locally."
+		>
+			<div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+				{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+	</main>
+</BaseLayout>
