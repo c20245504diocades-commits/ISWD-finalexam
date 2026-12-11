@@ -4,13 +4,14 @@
 @theme {
 	--color-lagoon-white: #f3faf8;
 	--color-deep-sea: #0b343d;
-	--color-emerald: #16836f;
+	--color-emerald: #0b6b5a;
 	--color-ink: #103840;
 	--color-sand-50: #f3faf8;
 	--color-green-light: #d9eee8;
 	--color-forest-700: #16836f;
 	--color-forest-950: #0b343d;
 	--color-coral: #ef806b;
+	--color-coral-strong: #a94432;
 	--font-sans: "DM Sans", sans-serif;
 	--font-display: "Playfair Display", Georgia, serif;
 }
@@ -25,6 +26,7 @@
 	--color-forest-700: #71cfb1;
 	--color-forest-950: #071d23;
 	--color-coral: #ff9a83;
+	--color-coral-strong: #ff9a83;
 	color-scheme: dark;
 }
 
@@ -121,6 +123,44 @@
 		background: linear-gradient(135deg, var(--color-forest-950), #061c22);
 	}
 
+	.scroll-progress {
+		position: fixed;
+		z-index: 50;
+		inset: 0 auto auto 0;
+		width: 100%;
+		height: 3px;
+		transform: scaleX(0);
+		transform-origin: left center;
+		background: linear-gradient(90deg, var(--color-emerald), var(--color-coral));
+		pointer-events: none;
+	}
+
+	.content-section {
+		position: relative;
+	}
+
+	.content-section::after {
+		position: absolute;
+		right: clamp(1.5rem, 3vw, 2.5rem);
+		bottom: 0;
+		left: clamp(1.5rem, 3vw, 2.5rem);
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--color-emerald) 18%, transparent) 18%,
+			color-mix(in srgb, var(--color-emerald) 18%, transparent) 82%,
+			transparent
+		);
+		content: "";
+		pointer-events: none;
+	}
+
+	.content-section h2,
+	.page-hero h1 {
+		text-wrap: balance;
+	}
+
 	.festival-card-container {
 		container-type: inline-size;
 	}
@@ -170,6 +210,10 @@
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+
+	.scroll-progress {
+		display: none;
 	}
 
 	* {
